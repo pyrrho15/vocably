@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Vocably",
+  "version": "1.0.0",
+  "description": "Double-click or select a word to see its meaning without leaving the page.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://api.dictionaryapi.dev/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["styles.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
