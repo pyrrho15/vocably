@@ -21,14 +21,14 @@ globalThis.VOCABLY_STYLES = String.raw`
   }
 
   .qm-panel {
-    --qm-bg: #fbfaf7;
-    --qm-text: #242622;
-    --qm-muted: #676a62;
-    --qm-border: #dddcd4;
-    --qm-accent: #32654a;
-    --qm-accent-soft: #e8ede7;
-    --qm-example: #b8c5b8;
-    --qm-error: #9b362b;
+    --qm-bg: #f8f1e3;
+    --qm-text: #2e2c25;
+    --qm-muted: #696557;
+    --qm-border: #d9cdb6;
+    --qm-accent: #216b73;
+    --qm-accent-soft: #dfe9df;
+    --qm-example: #8eafa1;
+    --qm-error: #9b3d32;
     width: min(380px, calc(100vw - 24px));
     max-height: min(440px, calc(100vh - 24px));
     overflow-y: auto;
@@ -36,7 +36,7 @@ globalThis.VOCABLY_STYLES = String.raw`
     border: 1px solid var(--qm-border);
     border-radius: 10px;
     background: var(--qm-bg);
-    box-shadow: 0 12px 32px rgba(35, 40, 33, 0.14), 0 2px 6px rgba(35, 40, 33, 0.06);
+    box-shadow: 0 12px 32px rgba(69, 65, 48, 0.16), 0 2px 6px rgba(69, 65, 48, 0.07);
     color: var(--qm-text);
     direction: ltr;
     font-family: "Inter", sans-serif;

@@ -40,7 +40,7 @@ There are no runtime or development package dependencies. After changing files, 
 
 - `manifest.json`: extension registration and minimum permissions
 - `content.js`: selection detection, popup lifecycle, and safe rendering
-- `styles.js`: isolated Shadow DOM styles with an editorial light theme
+- `styles.js`: isolated Shadow DOM styles with a teal and paper-yellow light theme
 - `popup/`: toolbar settings interface and enable/disable control
 - `fonts/`: locally bundled Inter variable font and its SIL Open Font License
 - `background.js`: API client, response normalization, errors, and local cache

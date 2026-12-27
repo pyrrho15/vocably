@@ -10,6 +10,15 @@
   color-scheme: light;
   font-family: "Inter", sans-serif;
   font-synthesis: none;
+  --paper: #f2e9d8;
+  --surface: #faf4e7;
+  --ink: #2e2c25;
+  --muted: #696557;
+  --border: #d9cdb6;
+  --teal: #2f8d95;
+  --teal-text: #216b73;
+  --knob: #f8efdc;
+  --error: #9b3d32;
 }
 
 * {
@@ -19,8 +28,8 @@
 body {
   width: 312px;
   margin: 0;
-  background: #fbfaf7;
-  color: #242622;
+  background: var(--paper);
+  color: var(--ink);
   font-family: "Inter", sans-serif;
   font-size: 14px;
   -webkit-font-smoothing: antialiased;
@@ -35,7 +44,7 @@ body {
   align-items: center;
   gap: 12px;
   padding-bottom: 19px;
-  border-bottom: 1px solid #dddcd4;
+  border-bottom: 1px solid var(--border);
 }
 
 .brand-mark {
@@ -45,8 +54,8 @@ body {
   flex: none;
   place-items: center;
   border-radius: 9px;
-  background: #32654a;
-  color: #ffffff;
+  background: var(--teal);
+  color: var(--surface);
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.04em;
@@ -62,7 +71,7 @@ h1 {
 
 .brand p {
   margin: 4px 0 0;
-  color: #676a62;
+  color: var(--muted);
   font-size: 12px;
   line-height: 1.4;
 }
@@ -80,7 +89,7 @@ h1 {
 
 .setting label {
   display: inline-block;
-  color: #242622;
+  color: var(--ink);
   cursor: pointer;
   font-size: 13px;
   font-weight: 650;
@@ -89,7 +98,7 @@ h1 {
 
 .setting p {
   margin: 6px 0 0;
-  color: #676a62;
+  color: var(--muted);
   font-size: 12px;
   line-height: 1.55;
 }
@@ -101,9 +110,9 @@ h1 {
   flex: none;
   margin: 0;
   appearance: none;
-  border: 1px solid #b7b9b1;
+  border: 1px solid #aaa99d;
   border-radius: 999px;
-  background: #d7d8d2;
+  background: #d4cfc1;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease;
 }
@@ -115,15 +124,15 @@ h1 {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #ffffff;
-  box-shadow: 0 1px 3px rgba(35, 40, 33, 0.2);
+  background: var(--knob);
+  box-shadow: 0 1px 3px rgba(69, 65, 48, 0.22);
   content: "";
   transition: transform 140ms ease;
 }
 
 .switch:checked {
-  border-color: #32654a;
-  background: #32654a;
+  border-color: var(--teal);
+  background: var(--teal);
 }
 
 .switch:checked::after {
@@ -131,7 +140,7 @@ h1 {
 }
 
 .switch:focus-visible {
-  outline: 2px solid #32654a;
+  outline: 2px solid var(--teal-text);
   outline-offset: 3px;
 }
 
@@ -145,8 +154,8 @@ h1 {
   align-items: center;
   gap: 8px;
   padding-top: 14px;
-  border-top: 1px solid #dddcd4;
-  color: #676a62;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
   font-size: 12px;
   font-weight: 550;
 }
@@ -155,19 +164,19 @@ h1 {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #32654a;
+  background: var(--teal-text);
 }
 
 .status[data-enabled="false"] .status-indicator {
-  background: #92958c;
+  background: #929084;
 }
 
 .status[data-error="true"] {
-  color: #9b362b;
+  color: var(--error);
 }
 
 .status[data-error="true"] .status-indicator {
-  background: #9b362b;
+  background: var(--error);
 }
 
 @media (prefers-reduced-motion: reduce) {
