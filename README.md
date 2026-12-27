@@ -15,9 +15,9 @@ No build step, account, API key, backend, or package installation is required.
 ## Use
 
 - Double-click a word, or highlight it with the mouse, to look it up.
+- Click the Vocably icon in Chrome's extension menu to enable or disable word lookup. The setting applies immediately to all open tabs.
 - Select text with **Shift + arrow keys** to look it up with the keyboard.
 - Use **Show more** for additional definitions.
-- Use the speaker button when pronunciation audio is available.
 - Click **Source** to open the dictionary source.
 - Click outside the card or press **Escape** to close it.
 
@@ -40,9 +40,11 @@ There are no runtime or development package dependencies. After changing files, 
 
 - `manifest.json`: extension registration and minimum permissions
 - `content.js`: selection detection, popup lifecycle, and safe rendering
-- `styles.js`: isolated Shadow DOM styles with light/dark theme support
+- `styles.js`: isolated Shadow DOM styles with an editorial light theme
+- `popup/`: toolbar settings interface and enable/disable control
+- `fonts/`: locally bundled Inter variable font and its SIL Open Font License
 - `background.js`: API client, response normalization, errors, and local cache
-- `tests/background.test.js`: dictionary and cache unit tests
+- `tests/`: dictionary, cache, and toolbar settings unit tests
 
 The background worker caches up to 200 definitions in `chrome.storage.local`. API responses are normalized before caching, and remote text is rendered using `textContent`, not `innerHTML`.
 

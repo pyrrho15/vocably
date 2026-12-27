@@ -12,7 +12,7 @@ const samplePayload = [
   {
     word: "serendipity",
     phonetics: [
-      { text: "/ˌsɛ.ɹən.ˈdɪ.pɪ.ti/", audio: "//example.com/serendipity.mp3" },
+      { text: "/ˌsɛ.ɹən.ˈdɪ.pɪ.ti/" },
     ],
     meanings: [
       {
@@ -69,7 +69,6 @@ test("normalizeDictionaryResponse extracts a safe, compact definition", () => {
 
   assert.equal(result.word, "serendipity");
   assert.equal(result.phonetic, "/ˌsɛ.ɹən.ˈdɪ.pɪ.ti/");
-  assert.equal(result.audio, "https://example.com/serendipity.mp3");
   assert.equal(result.meanings[0].partOfSpeech, "noun");
   assert.equal(result.meanings[0].definitions[0].example, "Meeting her was pure serendipity.");
   assert.deepEqual(result.meanings[0].definitions[0].synonyms, ["chance", "luck"]);
@@ -85,7 +84,6 @@ test("normalizeDictionaryResponse tolerates missing optional fields", () => {
   assert.deepEqual(result, {
     word: "test",
     phonetic: null,
-    audio: null,
     meanings: [
       {
         partOfSpeech: "meaning",

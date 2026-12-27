@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocably settings</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="settings">
+      <header class="brand">
+        <div class="brand-mark" aria-hidden="true">V</div>
+        <div>
+          <h1>Vocably</h1>
+          <p>Meanings while you read.</p>
+        </div>
+      </header>
+
+      <section class="setting" aria-labelledby="lookup-label">
+        <div class="setting-copy">
+          <label id="lookup-label" for="enabled">Enable word lookup</label>
+          <p id="lookup-description">Double-click or highlight a word to see its meaning.</p>
+        </div>
+        <input
+          class="switch"
+          id="enabled"
+          type="checkbox"
+          role="switch"
+          aria-describedby="lookup-description"
+          disabled
+        >
+      </section>
+
+      <footer class="status" id="status" data-enabled="true" aria-live="polite">
+        <span class="status-indicator" aria-hidden="true"></span>
+        <span id="status-text">Vocably is on</span>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

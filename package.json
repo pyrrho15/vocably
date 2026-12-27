@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check background.js && node --check content.js && node --check styles.js",
+    "check": "node --check background.js && node --check content.js && node --check styles.js && node --check popup/popup.js",
     "test": "node --test tests/*.test.js"
   }
 }

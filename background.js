@@ -91,7 +91,6 @@ export function normalizeDictionaryResponse(payload, requestedWord) {
   if (meanings.length === 0) return null;
 
   let phonetic = entries.map((entry) => cleanText(entry.phonetic)).find(Boolean) || null;
-  let audio = null;
 
   for (const entry of entries) {
     if (!Array.isArray(entry.phonetics)) continue;
@@ -99,7 +98,6 @@ export function normalizeDictionaryResponse(payload, requestedWord) {
     for (const item of entry.phonetics) {
       if (!item || typeof item !== "object") continue;
       phonetic ||= cleanText(item.text);
-      audio ||= safeHttpsUrl(item.audio);
     }
   }
 
@@ -111,7 +109,6 @@ export function normalizeDictionaryResponse(payload, requestedWord) {
   return {
     word: entries.map((entry) => cleanText(entry.word)).find(Boolean) || requestedWord,
     phonetic,
-    audio,
     meanings,
     sourceUrl,
   };

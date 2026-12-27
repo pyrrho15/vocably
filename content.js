@@ -2,12 +2,13 @@
   "use strict";
 
   const LOOKUP_DELAY_MS = 180;
+  const ENABLED_KEY = "vocablyEnabled";
+  let extensionEnabled = false;
   let popupHost = null;
   let popupElements = null;
   let popupAnchor = null;
   let lookupTimer = null;
   let activeLookup = 0;
-  let activeAudio = null;
   let expanded = false;
 
   function normalizeSelectedWord(input) {
@@ -60,18 +61,10 @@
     popupHost.style.visibility = "visible";
   }
 
-  function stopAudio() {
-    if (activeAudio) {
-      activeAudio.pause();
-      activeAudio = null;
-    }
-  }
-
   function hidePopup() {
     activeLookup += 1;
     clearTimeout(lookupTimer);
     lookupTimer = null;
-    stopAudio();
     popupHost?.remove();
     popupHost = null;
     popupElements = null;
@@ -79,12 +72,8 @@
     expanded = false;
   }
 
-  function makeIconButton(label, text, extraClass = "") {
-    const button = createElement(
-      "button",
-      `qm-icon-button ${extraClass}`.trim(),
-      text,
-    );
+  function makeIconButton(label, text) {
+    const button = createElement("button", "qm-icon-button", text);
     button.type = "button";
     button.setAttribute("aria-label", label);
     button.title = label;
@@ -120,11 +109,9 @@
     heading.append(wordElement, phonetic);
 
     const controls = createElement("div", "qm-controls");
-    const audioButton = makeIconButton("Play pronunciation", "🔊", "qm-audio-icon");
-    audioButton.hidden = true;
     const closeButton = makeIconButton("Close definition", "×");
     closeButton.addEventListener("click", hidePopup);
-    controls.append(audioButton, closeButton);
+    controls.append(closeButton);
     header.append(heading, controls);
 
     const body = createElement("div", "qm-body");
@@ -148,7 +135,6 @@
       panel,
       wordElement,
       phonetic,
-      audioButton,
       body,
       footer,
       moreButton,
@@ -232,28 +218,12 @@
   }
 
   function renderDefinition(definition) {
-    const { phonetic, audioButton, footer, sourceLink } = popupElements;
+    const { phonetic, footer, sourceLink } = popupElements;
     popupElements.wordElement.textContent = definition.word;
     popupElements.panel.setAttribute("aria-label", `Meaning of ${definition.word}`);
 
     phonetic.hidden = !definition.phonetic;
     phonetic.textContent = definition.phonetic || "";
-
-    audioButton.hidden = !definition.audio;
-    audioButton.onclick = definition.audio
-      ? async () => {
-          stopAudio();
-          activeAudio = new Audio(definition.audio);
-          audioButton.setAttribute("aria-label", "Playing pronunciation");
-          try {
-            await activeAudio.play();
-          } catch {
-            audioButton.title = "Pronunciation could not be played";
-          } finally {
-            audioButton.setAttribute("aria-label", "Play pronunciation");
-          }
-        }
-      : null;
 
     sourceLink.hidden = !definition.sourceUrl;
     if (definition.sourceUrl) sourceLink.href = definition.sourceUrl;
@@ -276,6 +246,7 @@
   }
 
   async function lookupSelection() {
+    if (!extensionEnabled) return;
     lookupTimer = null;
     const selection = window.getSelection();
     const rawWord = selection?.toString().trim() || "";
@@ -334,10 +305,36 @@
   }
 
   function scheduleLookup(event) {
-    if (isEditableTarget(event.target) || popupHost?.contains(event.target)) return;
+    if (
+      !extensionEnabled ||
+      isEditableTarget(event.target) ||
+      popupHost?.contains(event.target)
+    ) {
+      return;
+    }
     clearTimeout(lookupTimer);
     lookupTimer = setTimeout(lookupSelection, LOOKUP_DELAY_MS);
   }
+
+  async function initializeEnabledState() {
+    try {
+      const settings = await chrome.storage.local.get({ [ENABLED_KEY]: true });
+      extensionEnabled = settings[ENABLED_KEY] !== false;
+    } catch {
+      extensionEnabled = true;
+    }
+
+    if (!extensionEnabled) hidePopup();
+  }
+
+  chrome.storage.onChanged.addListener((changes, areaName) => {
+    if (areaName !== "local" || !changes[ENABLED_KEY]) return;
+
+    extensionEnabled = changes[ENABLED_KEY].newValue !== false;
+    if (!extensionEnabled) hidePopup();
+  });
+
+  initializeEnabledState();
 
   document.addEventListener("mouseup", scheduleLookup, true);
   document.addEventListener("dblclick", scheduleLookup, true);

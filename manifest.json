@@ -5,6 +5,10 @@
   "description": "Double-click or select a word to see its meaning without leaving the page.",
   "permissions": ["storage"],
   "host_permissions": ["https://api.dictionaryapi.dev/*"],
+  "action": {
+    "default_title": "Vocably settings",
+    "default_popup": "popup/popup.html"
+  },
   "background": {
     "service_worker": "background.js",
     "type": "module"
@@ -14,6 +18,12 @@
       "matches": ["http://*/*", "https://*/*"],
       "js": ["styles.js", "content.js"],
       "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["fonts/InterVariable.woff2"],
+      "matches": ["http://*/*", "https://*/*"]
     }
   ]
 }
